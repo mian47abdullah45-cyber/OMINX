@@ -9,126 +9,139 @@
 body{background:#f2f2f2;padding-bottom:72px}
 header{background:#131921;color:#fff;padding:10px 12px;position:sticky;top:0;z-index:99}
 .logo{font-size:30px;font-weight:900}.logo span{color:#ff9900}
-.search{display:flex;height:44px;border-radius:6px;overflow:hidden;margin:8px 0;background:#fff}
-.search input{flex:1;border:none;outline:none;padding:0 12px;font-size:15px}
-.search button{background:#febd69;border:none;padding:0 18px;font-size:18px}
+.search{display:flex;height:42px;border-radius:6px;overflow:hidden;margin:8px 0;background:#fff}
+.search input{flex:1;border:none;outline:none;padding:0 12px}
+.search button{background:#febd69;border:none;padding:0 16px}
 .subnav{background:#232f3e;color:#fff;display:flex;gap:16px;padding:8px 12px;font-size:13px;overflow:auto;white-space:nowrap}
-.ticker{background:#fff;padding:7px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700;border-bottom:1px solid #ddd}
+.ticker{background:#fff;padding:6px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700;border-bottom:1px solid #ddd}
 .ticker span{display:inline-block;padding-left:100%;animation:tick 20s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .hadith{background:#fff;margin:10px;border-radius:8px;padding:12px;text-align:center;border:1px solid #ddd}
 .hadith p{font-size:13px;font-style:italic}
-.hero{margin:0;position:relative;background:linear-gradient(135deg,#131921,#232f3e);color:#fff;padding:30px 18px 70px}
-.hero h1{font-size:32px;line-height:1.1}.hero h1 span{color:#ff9900}
-.hero p{font-size:14px;margin:10px 0;color:#ddd}
-.hero a{background:#ff9900;color:#111;padding:11px 22px;border-radius:25px;text-decoration:none;font-weight:800;display:inline-block}
-.hero img{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-top:14px}
+.hero{margin:0;background:linear-gradient(135deg,#131921,#232f3e);color:#fff;padding:24px 18px 20px}
+.hero h1{font-size:30px}.hero h1 span{color:#ff9900}
+.hero p{font-size:13px;color:#ddd;margin:8px 0}
+.hero a{background:#ff9900;color:#111;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:800;display:inline-block}
+.hero img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-top:12px}
 .sec{padding:12px 10px 0;font-size:18px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #ddd;padding:10px}
-.card img,.card video{width:100%;height:180px;object-fit:contain;background:#fff}
-.badge{background:#cc0c39;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:700}
-.title{font-size:14px;line-height:1.3;height:54px;overflow:hidden;margin:6px 0}
-.stars{color:#ffa41c;font-size:14px}.reviews{color:#007185;font-size:12px}
-.price{font-size:20px;font-weight:900;margin:4px 0}
-.meta{font-size:11px;color:#565959;display:flex;justify-content:space-between}
-.wabtn{display:block;text-align:center;background:#25D366;color:#fff;padding:10px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px;margin-top:7px}
-.buybtn{display:block;text-align:center;background:#ff9900;color:#111;padding:10px;border-radius:20px;font-weight:800;font-size:13px;margin-top:6px;border:none;width:100%;cursor:pointer}
+.card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #eee;padding:10px;box-shadow:0 1px 5px #00008}
+.card img,.card video{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:8px}
+.badge{background:#cc0c39;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700}
+.title{font-size:13px;line-height:1.3;height:36px;overflow:hidden;margin:6px 0}
+.stars{color:#ffa41c;font-size:13px}.reviews{color:#007185;font-size:11px}
+.price{font-size:19px;font-weight:900}
+.meta{font-size:11px;color:#666;display:flex;justify-content:space-between}
+/* CUTE REAL BUTTONS - FIXED */
+.btnRow{display:flex;gap:6px;margin-top:8px}
+.btnRow a,.btnRow button{flex:1;border:none;padding:8px 4px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
+.waBtn{background:#e8f5e9;color:#075e54;border:1px solid #25D366}
+.buyBtn{background:#ff9900;color:#111}
+.chatBtn{background:#131921;color:#fff}
 .page{display:none}.page.on{display:block}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:7px 0 9px;z-index:100}
 .bottom button{background:none;border:none;font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottom button.on{color:#ff9900}
 .bottom svg{width:26px;height:26px}
+.aiFloat{position:fixed;bottom:80px;right:12px;background:#7c3aed;color:#fff;border:none;width:56px;height:56px;border-radius:50%;font-size:24px;z-index:101;box-shadow:0 4px 12px #0003}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:200;align-items:center;justify-content:center;padding:14px}
+.modal>div{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:18px;max-height:92vh;overflow:auto}
+.modal input,.modal textarea,.modal select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.modal button{width:100%;padding:12px;background:#ff9900;border:none;border-radius:20px;font-weight:800;margin-top:6px}
+.googleBtn{background:#fff!important;border:1px solid #ddd!important;display:flex;align-items:center;justify-content:center;gap:8px}
+.chatBox{height:280px;overflow:auto;background:#f9f9f9;border-radius:10px;padding:10px;margin:8px 0}
+.msg{padding:8px 10px;border-radius:12px;margin:5px 0;max-width:85%;font-size:13px}
+.me{background:#dcf8c6;margin-left:auto}
+.other{background:#fff;border:1px solid #eee}
+.notif{background:#fff3cd;border:1px solid #ff9900;padding:10px;border-radius:8px;margin:8px 0;font-size:12px}
 .sellform{background:#fff;margin:10px;padding:16px;border-radius:10px;border:1px solid #ddd}
 .sellform input,.sellform textarea,.sellform select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
 .sellform button{width:100%;padding:12px;background:#ff9900;border:none;border-radius:20px;font-weight:800;margin-top:6px}
 .upBox{border:2px dashed #ff9900;border-radius:10px;padding:12px;text-align:center;background:#fff8f0}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .thumbs img,.thumbs video{width:55px;height:55px;object-fit:cover;border-radius:8px}
-.ownerBig{background:#fff;margin:10px;padding:16px;border-radius:10px;border:1px solid #ddd;text-align:center}
-.ownerBig img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ff9900}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:200;align-items:center;justify-content:center;padding:14px}
-.modal>div{background:#fff;width:100%;max-width:420px;border-radius:12px;padding:18px}
-.modal input,.modal textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-.modal button{width:100%;padding:12px;background:#ff9900;border:none;border-radius:20px;font-weight:800;margin-top:6px}
 </style>
 </head>
 <body>
 
 <header>
-<div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">OMI<span>NX</span></div><div>🛒 Cart (<span id="cartN">0</span>)</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">OMI<span>NX</span></div><div style="display:flex;gap:10px;align-items:center"><span id="bell" onclick="go('my')">🔔<span id="notifCount" style="background:red;color:#fff;border-radius:50%;padding:1px 5px;font-size:10px">0</span></span><span onclick="openLogin()" style="background:#ff9900;color:#111;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer" id="loginBtn">Login</span><span>🛒 (<span id="cartN">0</span>)</span></div></div>
 <div class="search"><input id="q" placeholder="Search in OMINX" oninput="render()"><button>🔍</button></div>
 </header>
 <div class="subnav"><span>☰ All</span><span>Today's Deals</span><span>Best Sellers</span><span>New Arrivals</span><span>Fashion</span><span>Electronics</span></div>
-<div class="ticker"><span>🔥 OMINX WORLDWIDE MARKETPLACE • ANYONE CAN SELL • NEW PRODUCTS EVERY DAY • DIRECT FROM SELLER • TRUSTED MARKETPLACE •</span></div>
+<div class="ticker"><span>🔥 OMINX WORLDWIDE • ANYONE CAN SELL • NEW PRODUCTS EVERY DAY • DIRECT FROM SELLER • AI ASSISTANT NOW LIVE •</span></div>
 
-<!-- HOME PAGE - FULL BANNER -->
 <div id="p-home" class="page on">
-<div class="hero">
-<h1>SHOP THE WORLD<br><span>WITH OMINX</span></h1>
-<p>Worldwide Marketplace • Anyone Can Sell • Anyone Can Buy<br>Direct From Seller - No Middleman</p>
-<a href="#grid">SHOP NOW →</a>
-<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000" onerror="this.src='https://via.placeholder.com/1000x300?text=OMINX+WORLDWIDE'">
-</div>
-
+<div class="hero"><h1>SHOP THE WORLD<br><span>WITH OMINX</span></h1><p>Worldwide Marketplace • Anyone Can Sell • Anyone Can Buy</p><a href="#grid">SHOP NOW →</a><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"></div>
 <div class="hadith"><p>"The truthful merchant will be with the Prophets, the truthful, and the martyrs."</p><small>— Hadith • Trust is Our Business</small></div>
-
 <div class="sec">Best Sellers in OMINX</div>
 <div id="grid" class="grid"></div>
 </div>
 
-<!-- CATEGORIES -->
 <div id="p-cat" class="page"><h2 style="padding:12px">Categories</h2><div id="gridCat" class="grid"></div></div>
 
-<!-- SELL PAGE - ALAG PAGE -->
 <div id="p-sell" class="page">
 <h2 style="padding:12px">Sell on OMINX - List Product</h2>
-<p style="padding:0 12px;font-size:13px;color:#555">Worldwide - Har jagah ka banda list kar sakta hai. Shipping tum khud decide karo.</p>
 <div class="sellform">
-<input id="sName" placeholder="Your Name *">
-<input id="sShop" placeholder="Shop Name *">
-<input id="sPhone" placeholder="Your WhatsApp Number * - Ye number customer ko nahi dikhega, sirf chat ke liye use hoga">
-<input id="pName" placeholder="Product Name *">
-<input id="pPrice" placeholder="Price * Example: 1300">
-<input id="pShip" placeholder="Shipping Cost * Example: 200 / Free / Depends on Country">
+<input id="sName" placeholder="Your Name *"><input id="sShop" placeholder="Shop Name *"><input id="sPhone" placeholder="Your WhatsApp Number * - Hidden, only for chat">
+<input id="pName" placeholder="Product Name *"><input id="pPrice" placeholder="Price *"><input id="pShip" placeholder="Shipping Cost *">
 <select id="pCat"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Bags</option></select>
-<textarea id="pDesc" placeholder="Product Description"></textarea>
-<div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:30px">📷</div><b>Tap - Add Photos (1-8)</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
-<div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:30px">🎬</div><b>Tap - Add Short Video</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
-<p id="upMsg" style="font-size:12px;color:green"></p>
-<button id="pubBtn" onclick="publish()">Publish Product - Live Now</button>
+<textarea id="pDesc" placeholder="Description"></textarea>
+<div class="upBox" onclick="document.getElementById('pFiles').click()"><div style="font-size:28px">📷</div><b>Tap - Add Photos (1-8)</b><div id="thumbs" class="thumbs"></div><input type="file" id="pFiles" accept="image/*" multiple style="display:none"></div>
+<div class="upBox" style="margin-top:10px" onclick="document.getElementById('pVideo').click()"><div style="font-size:28px">🎬</div><b>Tap - Add Short Video</b><div id="vThumb" class="thumbs"></div><input type="file" id="pVideo" accept="video/*" style="display:none"></div>
+<button id="pubBtn" onclick="publish()">Publish - Live Now</button>
 </div>
 </div>
 
-<!-- MESSENGER -->
-<div id="p-msg" class="page"><h2 style="padding:12px">Messenger</h2><div style="background:#fff;margin:12px;padding:16px;border-radius:10px"><h3>Chat With Seller</h3><p style="font-size:13px;color:#666;margin:8px 0">Product pe WhatsApp Contact dabao - Direct seller se baat hogi.</p><button onclick="openMsg()" style="width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:25px;font-weight:800">Open WhatsApp</button></div></div>
+<div id="p-msg" class="page">
+<h2 style="padding:12px">Messages - Website Chat</h2>
+<div style="background:#fff;margin:12px;padding:14px;border-radius:10px"><b>Chat Inside Website</b><p style="font-size:12px;color:#666">Buyer aur Seller yahin baat kar sakte hain - WhatsApp ki zaroorat nahi!</p>
+<div id="chatList"></div>
+<div class="chatBox" id="chatBox"></div>
+<input id="chatInput" placeholder="Type message..."><button onclick="sendChat()" style="width:100%;padding:11px;background:#131921;color:#fff;border:none;border-radius:20px;font-weight:800;margin-top:6px">Send Message</button>
+</div>
+</div>
 
-<!-- CART -->
 <div id="p-cart" class="page"><h2 style="padding:12px">Cart</h2><div style="background:#fff;margin:12px;padding:30px;text-align:center;border-radius:10px"><h3>Your Cart is Empty</h3></div></div>
 
-<!-- MY OMINX - OWNER DETAILS ALAG SE -->
 <div id="p-my" class="page">
-<div class="ownerBig">
-<img src="owner.jpg" onerror="this.src='https://via.placeholder.com/150?text=OMINX'">
-<h2 style="margin-top:8px">Mian Abdullah Gulzar</h2>
-<span style="background:#e8f5e9;color:green;padding:3px 10px;border-radius:15px;font-size:12px">✓ Verified Owner</span>
-<p style="font-size:13px;color:#555;margin-top:8px"><b>Founder & Owner - OMINX</b><br>Worldwide Marketplace<br>Direct From Seller - No Middleman<br>Trust • Honesty • Quality</p>
-</div>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:10px"><h3>My Orders</h3><p style="font-size:12px;color:#666">Order on OMINX to stay protected</p></div>
-<div style="background:#fff;margin:10px;padding:14px;border-radius:10px"><h3>Sell on OMINX</h3><button onclick="go('sell')" style="padding:10px 20px;background:#ff9900;border:none;border-radius:20px;font-weight:800">+ List Product</button></div>
+<div style="background:#fff;margin:10px;padding:16px;border-radius:10px;text-align:center"><img src="owner.jpg" onerror="this.src='https://via.placeholder.com/150?text=OMINX'" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #ff9900"><h2>Mian Abdullah Gulzar</h2><span style="background:#e8f5e9;color:green;padding:3px 10px;border-radius:15px;font-size:12px">✓ Verified Owner</span><p style="font-size:13px;color:#555;margin-top:8px">Founder & Owner - OMINX<br>Worldwide Marketplace</p></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:10px"><h3>🔔 Login Notifications - For Owner</h3><p style="font-size:12px;color:#666">Jo bhi login karega, yahan notification aayega + Sound bajega</p><div id="notifList"></div></div>
+<div style="background:#fff;margin:10px;padding:14px;border-radius:10px"><h3>My Account</h3><p id="myInfo" style="font-size:13px">Not logged in</p><button onclick="openLogin()" style="padding:10px 20px;background:#ff9900;border:none;border-radius:20px;font-weight:800">Login Now</button></div>
 </div>
 
-<!-- BUY ON WEBSITE MODAL -->
+<!-- LOGIN MODAL - NUMBER + GOOGLE -->
+<div class="modal" id="loginModal"><div>
+<h2>Login to OMINX</h2>
+<p style="font-size:12px;color:#666">Login karo, phir Buy / Sell / Chat kar sakte ho.</p>
+<button class="googleBtn" onclick="loginGoogle()">🔍 Continue with Google</button>
+<p style="text-align:center;font-size:12px;color:#999;margin:8px 0">OR</p>
+<select id="loginCountry"><option value="+92">Pakistan +92</option><option value="+91">India +91</option><option value="+971">UAE +971</option><option value="+966">Saudi +966</option><option value="+44">UK +44</option><option value="+1">USA +1</option><option value="+86">China +86</option></select>
+<input id="loginPhone" placeholder="Enter Mobile Number">
+<button onclick="sendOTP()">Send OTP Code</button>
+<input id="loginOTP" placeholder="Enter OTP - Demo: 1234">
+<button onclick="verifyOTP()" style="background:#111;color:#fff">Verify & Login</button>
+<button onclick="closeLogin()" style="background:#eee;color:#111">Close</button>
+</div></div>
+
+<!-- BUY MODAL -->
 <div class="modal" id="buyModal"><div>
 <h2>Buy on Website</h2>
-<p style="font-size:12px;color:#666">Apna naam aur number likho, seller tum se website se contact karega.</p>
-<input id="bName" placeholder="Your Name *">
-<input id="bPhone" placeholder="Your WhatsApp / Mobile Number *">
-<input id="bAddr" placeholder="Your City / Address *">
-<p id="buyInfo" style="font-size:13px"></p>
-<button onclick="confirmBuy()">Confirm Order</button>
-<button onclick="closeBuy()" style="background:#111;color:#fff">Close</button>
+<input id="bName" placeholder="Your Name *"><input id="bPhone" placeholder="Your Number *"><input id="bAddr" placeholder="Your City / Address *">
+<p id="buyInfo"></p><button onclick="confirmBuy()">Confirm Order</button><button onclick="closeBuy()" style="background:#111;color:#fff">Close</button>
 </div></div>
+
+<!-- AI MODAL -->
+<div class="modal" id="aiModal"><div>
+<h2>✨ OMINX AI Assistant</h2>
+<p style="font-size:12px;color:#666">Poochho - Kaunsa product chahiye? AI dhoond ke dega!</p>
+<div class="chatBox" id="aiBox"><div class="msg other">Hi! Main OMINX AI hun. Kya chahiye? Example: "Hand Bag under 1500" likho.</div></div>
+<input id="aiInput" placeholder="Ask AI - Example: Best hand bag under 1500">
+<button onclick="askAI()">Ask AI</button>
+<button onclick="closeAI()" style="background:#111;color:#fff">Close</button>
+</div></div>
+
+<button class="aiFloat" onclick="openAI()">✨</button>
 
 <nav class="bottom">
 <button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</button>
@@ -139,10 +152,10 @@ header{background:#131921;color:#fff;padding:10px 12px;position:sticky;top:0;z-i
 </nav>
 
 <script>
-let db; let products=[]; let tempPhotos=[]; let tempVideo=''; let buyIndex=0;
-let dbReq=indexedDB.open('OMINX_WORLD',1);
-dbReq.onupgradeneeded=e=>{db=e.target.result; if(!db.objectStoreNames.contains('products')) db.createObjectStore('products',{keyPath:'id',autoIncrement:true});};
-dbReq.onsuccess=e=>{db=e.target.result; loadP();};
+let db; let products=[]; let tempPhotos=[]; let tempVideo=''; let buyIndex=0; let currentUser=null; let notifCount=0; let chats=[];
+let dbReq=indexedDB.open('OMINX_PRO',1);
+dbReq.onupgradeneeded=e=>{db=e.target.result; if(!db.objectStoreNames.contains('products')) db.createObjectStore('products',{keyPath:'id',autoIncrement:true}); if(!db.objectStoreNames.contains('chats')) db.createObjectStore('chats',{keyPath:'id',autoIncrement:true});};
+dbReq.onsuccess=e=>{db=e.target.result; loadP(); loadChats();};
 function loadP(){
 let tx=db.transaction('products','readonly'); let req=tx.objectStore('products').getAll();
 req.onsuccess=()=>{
@@ -161,7 +174,17 @@ render();
 };
 }
 function cleanPhone(p){p=(p||'').replace(/\D/g,''); if(p.startsWith('0')) p='92'+p.slice(1); return p;}
-function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; if(diff<86400*7) return Math.floor(diff/86400)+' days ago'; return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function timeAgo(dStr){if(!dStr) return 'Just now'; let d=new Date(dStr); let diff=Math.floor((new Date()-d)/1000); if(diff<60) return 'Just now'; if(diff<3600) return Math.floor(diff/60)+' min ago'; if(diff<86400) return Math.floor(diff/3600)+' hours ago'; if(diff<86400*7) return Math.floor(diff/86400)+' days ago'; return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function playSound(){
+try{let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=880; o.type='sine'; g.gain.value=0.2; o.start(); setTimeout(()=>{o.frequency.value=1320;},150); setTimeout(()=>{o.stop();},400);}catch(e){}
+}
+function notifyOwner(text){
+notifCount++; document.getElementById('notifCount').innerText=notifCount;
+let div=document.createElement('div'); div.className='notif'; div.innerHTML='🔔 '+text+' • '+new Date().toLocaleTimeString();
+document.getElementById('notifList').prepend(div);
+playSound();
+if(Notification && Notification.permission=='granted'){new Notification('OMINX - New Login', {body:text});}
+}
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');window.scrollTo(0,0);}
 function render(){
 let q=(document.getElementById('q').value||'').toLowerCase();
@@ -171,28 +194,71 @@ if(q && !p.name.toLowerCase().includes(q)) return;
 let img=p.imgs && p.imgs[0] ? p.imgs[0] : 'https://via.placeholder.com/600?text=OMINX';
 let wa=cleanPhone(p.phone||'923474573824');
 let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMINX: "+p.name+" - PKR "+p.price);
-let media=''; if(p.video){media=`<video src="${p.video}" controls poster="${img}" style="width:100%;height:180px;object-fit:contain"></video>`;} else{media=`<img src="${img}">`;}
-// NO NUMBER SHOW - Only WhatsApp Contact + Buy on Website
-html+=`<div class="card"><span class="badge">Best Seller</span>${media}<div class="title">${p.name}</div><div><span class="stars">★★★★★</span> <span class="reviews">${p.rating||'4.8'} (${p.reviews||'128'})</span></div><div style="font-size:12px;color:#565959">${p.sold||0} bought in past month</div><div class="price">PKR ${p.price}</div><div style="font-size:12px;color:#555">Shipping: PKR ${p.ship||'200'} • Seller: ${p.seller}</div><div class="meta"><span>📅 ${timeAgo(p.date)}</span><span>🔥 ${p.sold||0} Sold</span></div><a class="wabtn" target="_blank" href="https://wa.me/${wa}?text=${msg}" onclick="addSold(${i})">💬 WhatsApp Contact</a><button class="buybtn" onclick="openBuy(${i})">🛒 Buy on Website</button></div>`;
+let media=''; if(p.video){media=`<video src="${p.video}" controls poster="${img}" style="width:100%;height:170px;object-fit:contain"></video>`;} else{media=`<img src="${img}">`;}
+// CUTE REAL BUTTONS - Small + Round + Clean
+html+=`<div class="card"><span class="badge">Best Seller</span>${media}<div class="title">${p.name}</div><div><span class="stars">★★★★★</span> <span class="reviews">${p.rating||'4.8'} (${p.reviews||'128'})</span></div><div style="font-size:11px;color:#565959">${p.sold||0} bought in past month</div><div class="price">PKR ${p.price}</div><div style="font-size:11px;color:#555">Shipping: PKR ${p.ship||'200'} • ${p.seller}</div><div class="meta"><span>📅 ${timeAgo(p.date)}</span><span>🔥 ${p.sold||0} Sold</span></div><div class="btnRow"><a class="waBtn" target="_blank" href="https://wa.me/${wa}?text=${msg}" onclick="addSold(${i})">💬 WhatsApp</a><button class="buyBtn" onclick="openBuy(${i})">🛒 Buy Now</button></div><div class="btnRow"><button class="chatBtn" onclick="openChat(${i})">💬 Chat in Website</button></div></div>`;
 });
 document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products</p>';
 document.getElementById('gridCat').innerHTML=html;
 }
 function addSold(i){let p=products[i]; if(!p) return; p.sold=(p.sold||0)+1; if(p.id){let tx=db.transaction('products','readwrite'); let st=tx.objectStore('products'); let r=st.get(p.id); r.onsuccess=()=>{let d=r.result; if(d){d.sold=p.sold; st.put(d);}};}}
-function openMsg(){window.open("https://wa.me/923474573824?text="+encodeURIComponent("Hi OMINX"),"_blank");}
-function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price+' • Shipping: PKR '+(p.ship||'200')+' • Seller: '+p.seller; document.getElementById('buyModal').style.display='flex';}
+// LOGIN
+function openLogin(){document.getElementById('loginModal').style.display='flex'; if(Notification && Notification.permission!=='granted') Notification.requestPermission();}
+function closeLogin(){document.getElementById('loginModal').style.display='none';}
+function sendOTP(){let ph=document.getElementById('loginPhone').value; if(ph.length<7){alert('Enter correct number');return;} alert('OTP Sent! Demo OTP: 1234');}
+function verifyOTP(){
+let otp=document.getElementById('loginOTP').value; let ph=document.getElementById('loginPhone').value; let cc=document.getElementById('loginCountry').value;
+if(otp!=='1234'){alert('Wrong OTP - Use 1234 for demo');return;}
+currentUser=cc+' '+ph;
+document.getElementById('loginBtn').innerText='Hi, '+ph.slice(-4);
+document.getElementById('myInfo').innerText='Logged in as: '+currentUser+' (Phone)';
+closeLogin(); notifyOwner('New User Logged in with Phone: '+currentUser); alert('Login Successful! Welcome to OMINX!');
+}
+function loginGoogle(){
+currentUser='Google User';
+document.getElementById('loginBtn').innerText='Hi, Google';
+document.getElementById('myInfo').innerText='Logged in with Google';
+closeLogin(); notifyOwner('New User Logged in with Google'); alert('Google Login Successful!');
+}
+// BUY
+function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex';}
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
 function confirmBuy(){
 let n=document.getElementById('bName').value.trim(); let ph=document.getElementById('bPhone').value.trim(); let ad=document.getElementById('bAddr').value.trim();
-if(!n||!ph||!ad){alert('Please fill Name, Number, Address');return;}
+if(!n||!ph||!ad){alert('Fill Name, Number, Address');return;}
 let p=products[buyIndex]; let wa=cleanPhone(p.phone||'923474573824');
-let msg=encodeURIComponent("NEW ORDER FROM OMINX WEBSITE\nProduct: "+p.name+"\nPrice: PKR "+p.price+"\nShipping: PKR "+(p.ship||'200')+"\nBuyer Name: "+n+"\nBuyer Number: "+ph+"\nAddress: "+ad);
-window.open("https://wa.me/"+wa+"?text="+msg,"_blank");
-closeBuy(); addSold(buyIndex); alert('Order Sent! Seller will contact you soon!');
+let msg=encodeURIComponent("NEW ORDER FROM OMINX WEBSITE\nProduct: "+p.name+"\nPrice: PKR "+p.price+"\nBuyer: "+n+"\nNumber: "+ph+"\nAddress: "+ad);
+window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); closeBuy(); addSold(buyIndex); notifyOwner('New Order: '+p.name+' by '+n); alert('Order Sent!');
 }
+// WEBSITE CHAT
+function openChat(i){let p=products[i]; go('msg'); document.getElementById('chatBox').innerHTML+='<div class="msg other">Chat started for: '+p.name+' - Seller: '+p.seller+'<br>Say Hi to seller!</div>'; playSound();}
+function loadChats(){let tx=db.transaction('chats','readonly'); let req=tx.objectStore('chats').getAll(); req.onsuccess=()=>{chats=req.result; renderChats();};}
+function renderChats(){let h=''; chats.slice(-20).forEach(c=>{h+='<div class="msg '+(c.me?'me':'other')+'">'+c.text+'</div>';}); document.getElementById('chatBox').innerHTML=h; document.getElementById('chatList').innerHTML=chats.length?'<small>'+chats.length+' messages in website chat</small>':'';}
+function sendChat(){
+let t=document.getElementById('chatInput').value.trim(); if(!t) return;
+let msg={text:(currentUser||'Guest')+': '+t, me:true};
+let tx=db.transaction('chats','readwrite'); tx.objectStore('chats').add(msg); chats.push(msg); renderChats(); document.getElementById('chatInput').value='';
+setTimeout(()=>{let reply={text:'Seller: Thanks! Your message received. I will reply soon. ✅', me:false}; let tx2=db.transaction('chats','readwrite'); tx2.objectStore('chats').add(reply); chats.push(reply); renderChats(); playSound(); notifyOwner('New Website Chat Message: '+t);},1200);
+}
+// AI
+function openAI(){document.getElementById('aiModal').style.display='flex';}
+function closeAI(){document.getElementById('aiModal').style.display='none';}
+function askAI(){
+let q=document.getElementById('aiInput').value.trim().toLowerCase(); if(!q) return;
+let box=document.getElementById('aiBox'); box.innerHTML+='<div class="msg me">'+q+'</div>';
+let ans='Maine OMINX me search kiya. ';
+let found=products.filter(p=>p.name.toLowerCase().includes(q.split(' ')[0]) || q.includes(p.cat.toLowerCase()) || q.includes(p.name.toLowerCase().split(' ')[0]));
+if(found.length>0){ans+='Best match: '+found[0].name+' - PKR '+found[0].price+' • '+found[0].sold+' Sold • Seller: '+found[0].seller+'. Uske neeche WhatsApp ya Buy Now dabao!';}
+else if(q.includes('bag')){ans+='Hand Bag ke liye - Hand Bag Premium PKR 2000 best hai! 128 Sold hai!';}
+else if(q.includes('cheap')||q.includes('sasta')){ans+='Sasta product: Sab se sasta Hand Bag PKR 1300 hai!';}
+else{ans+='OMINX me '+products.length+' products hain. Search bar me product ka naam likho, ya neeche Home me dekho. Main madad kar sakta hun!';}
+setTimeout(()=>{box.innerHTML+='<div class="msg other">✨ OMINX AI: '+ans+'</div>'; box.scrollTop=box.scrollHeight; playSound();},600);
+document.getElementById('aiInput').value='';
+}
+function openMsg(){window.open("https://wa.me/923474573824?text="+encodeURIComponent("Hi OMINX"),"_blank");}
 function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=900; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.75));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
 document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,8); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
-document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; if(f.size>15*1024*1024){alert('Video too big');return;} let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v);}; r.readAsDataURL(f);});
+document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v);}; r.readAsDataURL(f);});
 function publish(){
 let sName=document.getElementById('sName').value.trim(); let sShop=document.getElementById('sShop').value.trim(); let sPhone=document.getElementById('sPhone').value.trim(); let n=document.getElementById('pName').value.trim(); let pr=document.getElementById('pPrice').value.trim();
 if(!sName||!sShop||!sPhone||!n||!pr){alert('Fill Name, Shop, WhatsApp, Product, Price');return;}
@@ -201,7 +267,7 @@ document.getElementById('pubBtn').innerText='Publishing...';
 let ct=document.getElementById('pCat').value; let seller=sShop+" ("+sName+")"; let ship=document.getElementById('pShip').value||'200';
 let newP={name:n,price:pr,ship:ship,cat:ct,seller:seller,phone:sPhone,imgs:tempPhotos,video:tempVideo||"",img:tempPhotos[0],date:new Date().toISOString(),sold:0,rating:"4.8",reviews:"0"};
 let tx=db.transaction('products','readwrite'); let req=tx.objectStore('products').add(newP);
-req.onsuccess=()=>{products.unshift(newP); render(); document.getElementById('pubBtn').innerText='Publish - Live Now'; go('home'); alert('Published! Worldwide Live!'); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML='';};
+req.onsuccess=()=>{products.unshift(newP); render(); document.getElementById('pubBtn').innerText='Publish - Live Now'; go('home'); notifyOwner('New Product Listed: '+n+' by '+seller); alert('Published!'); tempPhotos=[]; tempVideo=''; document.getElementById('thumbs').innerHTML=''; document.getElementById('vThumb').innerHTML='';};
 }
 </script>
 </body>
