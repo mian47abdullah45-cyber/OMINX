@@ -85,7 +85,7 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <img src="owner.jpg?v=3" onerror="this.style.display='none'">
 <div><h1>SHOP THE WORLD<br><span>WITH OMINX</span></h1><p>Owner: Mian Abdullah Gulzar<br>Worldwide - Trusted - Direct</p></div>
 </div>
-<div class="heroStats"><div>Worldwide</div><div>Trusted</div><div>Approved Sellers Only</div><div>AI Help</div></div>
+<div class="heroStats"><div>Worldwide</div><div>Trusted</div><div>Only Owner Can List</div><div>AI Help</div></div>
 <a class="heroBtn" href="#grid">SHOP NOW</a>
 <img class="heroBanner" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000">
 </div>
@@ -94,11 +94,11 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 </div>
 <div id="p-cat" class="page"><h2 style="padding:12px">Categories</h2><div id="gridCat" class="grid"></div></div>
 <div id="p-sell" class="page">
-<h2 style="padding:12px">Sell on OMINX - Approved Sellers Only</h2>
-<div style="background:#fef3c7;padding:12px;border-radius:12px;margin:10px;font-size:13px">Only Approved Sellers can list. Approval Code required. Contact Owner Mian Abdullah Gulzar for code.</div>
+<h2 style="padding:12px">Sell on OMINX - Owner Only</h2>
+<div style="background:#fef3c7;padding:12px;border-radius:12px;margin:10px;font-size:13px">Only Owner Mian Abdullah Gulzar can list products. Others cannot list.</div>
 <div class="sellform">
 <input id="sName" placeholder="Your Name *"><input id="sShop" placeholder="Shop Name *"><input id="sPhone" placeholder="Your WhatsApp Number *">
-<input id="approveCode" placeholder="Approval Code *">
+<input id="approveCode" placeholder="Owner Code * - Only Owner Knows">
 <input id="pName" placeholder="Product Name *"><input id="pPrice" placeholder="Price *"><input id="pShip" placeholder="Shipping Cost *">
 <select id="pCat"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Bags</option></select>
 <textarea id="pDesc" placeholder="Description"></textarea>
@@ -122,7 +122,7 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><div id="notifList"><p style="font-size:13px;color:#999">No notifications yet</p></div><button onclick="testNotif()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Test Notification Sound</button></div>
 </div>
 <div id="p-my" class="page">
-<div style="background:#fff;margin:10px;padding:16px;border-radius:14px;text-align:center"><img src="owner.jpg?v=3" onerror="this.style.display='none'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMINX<br>Approved Sellers Only</p></div>
+<div style="background:#fff;margin:10px;padding:16px;border-radius:14px;text-align:center"><img src="owner.jpg?v=3" onerror="this.style.display='none'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #2563eb"><h2>Mian Abdullah Gulzar</h2><span style="background:#dbeafe;color:#1e3a8a;padding:3px 10px;border-radius:15px;font-size:12px">Verified Owner</span><p style="font-size:13px;color:#555;margin-top:8px">Founder and Owner - OMINX<br>Only Owner Can List Products</p></div>
 <div style="background:#fff;margin:10px;padding:14px;border-radius:12px"><h3>My Account</h3><p id="myInfo" style="font-size:13px">Not logged in</p><button onclick="openLogin()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:22px;font-weight:800">Login Now</button></div>
 </div>
 <div class="modal" id="loginModal"><div>
@@ -150,7 +150,8 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <button onclick="go('my',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>My OMINX</span></button>
 </nav>
 <script>
-let APPROVED_CODES=[]; for(let i=1;i<=30;i++){let n=i<10?'0'+i:''+i; APPROVED_CODES.push('OMINX-'+n);} APPROVED_CODES.push('OMINX-OWNER-2026');
+// ONLY OWNER CAN LIST - 30 CODES BAND
+let APPROVED_CODES=['OMINX-OWNER-2026'];
 let products=JSON.parse(localStorage.getItem('ominx_products')||'[]');
 let chats=JSON.parse(localStorage.getItem('ominx_chats')||'[]');
 let notifs=JSON.parse(localStorage.getItem('ominx_notifs')||'[]');
@@ -184,7 +185,7 @@ function askAI(){let q=document.getElementById('aiInput').value.trim(); if(!q) r
 function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Image(); img.onload=()=>{let c=document.createElement('canvas'); let max=800; let w=img.width,h=img.height; if(w>max){h=h*max/w;w=max;} c.width=w;c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.7));}; img.src=ev.target.result;}; r.readAsDataURL(f);}
 document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,8); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
 document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v);}; r.readAsDataURL(f);});
-function publish(){let code=document.getElementById('approveCode').value.trim().toUpperCase(); if(!APPROVED_CODES.includes(code)){alert('You do not have Owner permission! Wrong Approval Code. Contact Owner Mian Abdullah Gulzar.'); return;} let sName=document.getElementById('sName').value.trim(); let sShop=document.getElementById('sShop').value.trim(); let sPhone=document.getElementById('sPhone').value.trim(); let n=document.getElementById('pName').value.trim(); let pr=document.getElementById('pPrice').value.trim(); if(!sName||!sShop||!sPhone||!n||!pr){alert('Fill all');return;} if(tempPhotos.length==0){alert('Select 1 Photo');return;} let ct=document.getElementById('pCat').value; let seller=sShop+" ("+sName+")"; let ship=document.getElementById('pShip').value||'200'; let newP={name:n,price:pr,ship:ship,cat:ct,seller:seller,phone:sPhone,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0,rating:"4.8",reviews:"0",code:code}; products.unshift(newP); saveP(); render(); go('home'); notifyOwner('New Product by Approved Seller ('+code+'): '+n); alert('Published!'); tempPhotos=[]; tempVideo='';}
+function publish(){let code=document.getElementById('approveCode').value.trim().toUpperCase(); if(!APPROVED_CODES.includes(code)){alert('Only Owner Can List! You do not have Owner permission! Contact Owner Mian Abdullah Gulzar.'); return;} let sName=document.getElementById('sName').value.trim(); let sShop=document.getElementById('sShop').value.trim(); let sPhone=document.getElementById('sPhone').value.trim(); let n=document.getElementById('pName').value.trim(); let pr=document.getElementById('pPrice').value.trim(); if(!sName||!sShop||!sPhone||!n||!pr){alert('Fill all');return;} if(tempPhotos.length==0){alert('Select 1 Photo');return;} let ct=document.getElementById('pCat').value; let seller=sShop+" ("+sName+")"; let ship=document.getElementById('pShip').value||'200'; let newP={name:n,price:pr,ship:ship,cat:ct,seller:seller,phone:sPhone,imgs:tempPhotos,video:tempVideo||"",date:new Date().toISOString(),sold:0,rating:"4.8",reviews:"0",code:code}; products.unshift(newP); saveP(); render(); go('home'); notifyOwner('New Product by Owner: '+n); alert('Published by Owner!'); tempPhotos=[]; tempVideo='';}
 render(); renderChats(); renderNotifs();
 if(currentUser){document.getElementById('loginBtn').innerText='Hi, '+currentUser.slice(-4); document.getElementById('myInfo').innerText='Logged in as: '+currentUser;}
 </script>
