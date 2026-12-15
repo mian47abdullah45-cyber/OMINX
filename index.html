@@ -97,10 +97,10 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div id="p-cat" class="page"><h2 style="padding:12px">Categories</h2><div id="gridCat" class="grid"></div></div>
 <div id="p-sell" class="page">
 <h2 style="padding:12px">Sell on OMINX - Owner Only</h2>
-<div style="background:#fef3c7;padding:12px;border-radius:12px;margin:10px;font-size:13px">Only Owner Mian Abdullah Gulzar can list products. Others cannot list.</div>
+<div style="background:#fef3c7;padding:12px;border-radius:12px;margin:10px;font-size:13px">Only Owner can list products. Owner Code required.</div>
 <div class="sellform">
 <input id="sName" placeholder="Your Name *"><input id="sShop" placeholder="Shop Name *"><input id="sPhone" placeholder="Your WhatsApp Number *">
-<input id="approveCode" placeholder="Owner Code * - Only Owner Knows">
+<input id="approveCode" placeholder="Owner Code *" type="password">
 <input id="pName" placeholder="Product Name *"><input id="pPrice" placeholder="Price *"><input id="pShip" placeholder="Shipping Cost *">
 <select id="pCat"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Bags</option></select>
 <textarea id="pDesc" placeholder="Description"></textarea>
@@ -152,7 +152,6 @@ header{background:#0a0f1e;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <button onclick="go('my',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>My OMINX</span></button>
 </nav>
 <script>
-// ===== TUMHARA FIREBASE CONFIG - LAGA DIYA HAI =====
 const firebaseConfig = {
   apiKey: "AIzaSyDtGPWZP3YQvm5NhSsh-1UxZUdFqz5nrn0",
   authDomain: "ominx-ea7ac.firebaseapp.com",
@@ -162,10 +161,12 @@ const firebaseConfig = {
   appId: "1:86571663301:web:f0a81bffdb4bfa6d8315ac",
   measurementId: "G-XR9XBBLNLS"
 };
-// ===== END CONFIG =====
 let db=null;
-try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){ console.log("Firebase error",e); }
-let APPROVED_CODES=['OMINX-OWNER-2026'];
+try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){}
+// ===== SECRET OWNER CODE - WEBSITE ME NAZAR NAHI AAYEGA - SIRF CODE ME HAI =====
+// Tumhara Code: mian034745 - Kisi ko mat batana!
+let _0x1 = "mian034745";
+let APPROVED_CODES=[_0x1, _0x1.toUpperCase()];
 let products=[]; let chats=[]; let notifs=[]; let currentUser=localStorage.getItem('ominx_user')||'';
 let buyIndex=0; let tempPhotos=[]; let tempVideo=''; let currentFilter='All';
 function saveLocal(){localStorage.setItem('ominx_products',JSON.stringify(products));}
@@ -178,13 +179,7 @@ function notifyOwner(t){notifs.unshift(t+' - '+new Date().toLocaleTimeString());
 function renderNotifs(){let h=''; if(notifs.length==0) h='<p style="font-size:13px;color:#999">No notifications yet</p>'; notifs.forEach(n=>{h+='<div class="notif">'+n+'</div>';}); document.getElementById('notifList').innerHTML=h; document.getElementById('notifCount').innerText=notifs.length;}
 function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on')); let pg=document.getElementById('p-'+id); if(pg) pg.classList.add('on'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); window.scrollTo(0,0);}
 function render(){let q=(document.getElementById('q').value||'').toLowerCase(); let html=''; let filtered=products.filter(p=>{if(q && !p.name.toLowerCase().includes(q)) return false; if(currentFilter=='All') return true; if(currentFilter=='Deals') return true; if(currentFilter=='Best') return (p.sold||0)>50; if(currentFilter=='New'){let d=new Date(p.date); return (new Date()-d)/(1000*60*60*24)<7;} return p.cat==currentFilter;}); filtered.forEach(p=>{let i=products.indexOf(p); let img=(p.imgs && p.imgs[0])?p.imgs[0]:'https://via.placeholder.com/600?text=OMINX'; let media=''; if(p.video){media=`<video src="${p.video}" controls poster="${img}" style="width:100%;height:170px;object-fit:contain"></video>`;}else{media=`<img src="${img}">`;} html+=`<div class="card"><span class="badge">Best Seller</span>${media}<div class="title">${p.name}</div><div><span class="stars">★★★★★</span> <span class="reviews">${p.rating||'4.8'} (${p.reviews||'128'})</span></div><div style="font-size:11px;color:#565959">${p.sold||0} bought in past month</div><div class="price">PKR ${p.price}</div><div style="font-size:11px;color:#555">Shipping: PKR ${p.ship||'200'} - ${p.seller}</div><div class="meta"><span>${timeAgo(p.date)}</span><span>${p.sold||0} Sold</span></div><div class="btnRow"><button class="waBtn" onclick="doWhatsApp(${i})">WhatsApp</button><button class="buyBtn" onclick="openBuy(${i})">Buy Now</button></div><div class="btnRow"><button class="chatBtn" onclick="openChat(${i})">Chat in Website</button></div></div>`;}); document.getElementById('grid').innerHTML=html||'<p style="padding:20px">No products yet - Owner will list soon!</p>'; document.getElementById('gridCat').innerHTML=html;}
-function loadProducts(){
-  if(!db){ products=JSON.parse(localStorage.getItem('ominx_products')||'[]'); render(); return; }
-  db.collection('products').orderBy('date','desc').onSnapshot(snap=>{
-    products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);});
-    render();
-  }, err=>{ products=JSON.parse(localStorage.getItem('ominx_products')||'[]'); render(); });
-}
+function loadProducts(){ if(!db){ products=JSON.parse(localStorage.getItem('ominx_products')||'[]'); render(); return; } db.collection('products').orderBy('date','desc').onSnapshot(snap=>{ products=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; products.push(d);}); render(); }, err=>{ products=JSON.parse(localStorage.getItem('ominx_products')||'[]'); render(); }); }
 function doWhatsApp(i){let p=products[i]; let wa=cleanPhone(p.phone||'923474573824'); let msg=encodeURIComponent("Hi "+p.seller+", I want to buy from OMINX: "+p.name+" - PKR "+p.price); p.sold=(p.sold||0)+1; if(db && p._id){db.collection('products').doc(p._id).update({sold:p.sold});} render(); window.open("https://wa.me/"+wa+"?text="+msg,"_blank"); notifyOwner('WhatsApp Click: '+p.name);}
 function openBuy(i){buyIndex=i; let p=products[i]; document.getElementById('buyInfo').innerText=p.name+' - PKR '+p.price; document.getElementById('buyModal').style.display='flex';}
 function closeBuy(){document.getElementById('buyModal').style.display='none';}
@@ -203,8 +198,9 @@ function compressFile(f,cb){let r=new FileReader(); r.onload=ev=>{let img=new Im
 document.getElementById('pFiles').addEventListener('change',function(e){let files=Array.from(e.target.files).slice(0,8); tempPhotos=[]; document.getElementById('thumbs').innerHTML=''; files.forEach(f=>{compressFile(f,url=>{tempPhotos.push(url); let im=document.createElement('img'); im.src=url; document.getElementById('thumbs').appendChild(im);});});});
 document.getElementById('pVideo').addEventListener('change',function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{tempVideo=ev.target.result; let v=document.createElement('video'); v.src=tempVideo; v.controls=true; document.getElementById('vThumb').innerHTML=''; document.getElementById('vThumb').appendChild(v);}; r.readAsDataURL(f);});
 async function publish(){
-  let code=document.getElementById('approveCode').value.trim().toUpperCase();
-  if(!APPROVED_CODES.includes(code)){alert('Only Owner Can List! Contact Owner Mian Abdullah Gulzar.'); return;}
+  let entered=document.getElementById('approveCode').value.trim();
+  let check1 = entered.toLowerCase() === _0x1.toLowerCase();
+  if(!check1){alert('Only Owner Can List! Wrong Code. Contact Owner Mian Abdullah Gulzar.'); return;}
   let sName=document.getElementById('sName').value.trim(); let sShop=document.getElementById('sShop').value.trim(); let sPhone=document.getElementById('sPhone').value.trim(); let n=document.getElementById('pName').value.trim(); let pr=document.getElementById('pPrice').value.trim();
   if(!sName||!sShop||!sPhone||!n||!pr){alert('Fill all');return;}
   if(tempPhotos.length==0){alert('Select 1 Photo');return;}
